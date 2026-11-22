@@ -26,8 +26,9 @@
                 </ul>
             </div>
         </div>
-        <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+        <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-2 text-xs">
             <p>&copy; {{ year }} {{ site.name }} Všechna práva vyhrazena.</p>
+            {% include "partials/simple-analytics-credit.njk" %}
         </div>
     </div>
 </footer>
@@ -36,7 +37,10 @@
     <div class="container mx-auto px-4 text-center">
         <span class="text-2xl font-bold text-white tracking-tighter mb-4 block">CB<span class="text-lime-500">Účto</span></span>
         <p class="text-sm mb-4">Profesionální účetní služby v Českých Budějovicích</p>
-        <p class="text-xs">&copy; {{ year }} {{ site.name }} Všechna práva vyhrazena.</p>
+        <div class="flex flex-col items-center gap-2 text-xs">
+            <p>&copy; {{ year }} {{ site.name }} Všechna práva vyhrazena.</p>
+            {% include "partials/simple-analytics-credit.njk" %}
+        </div>
     </div>
 </footer>
 {% endif %}

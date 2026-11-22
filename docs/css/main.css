@@ -1589,6 +1589,34 @@ html {
     scroll-behavior: smooth;
 }
 
+.sa-credit {
+    display: block;
+    line-height: 1.6;
+}
+
+.sa-credit:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.sa-credit__byline {
+    white-space: nowrap;
+}
+
+.sa-credit svg {
+    display: inline-block;
+    height: 0.914em;
+    vertical-align: -0.2em;
+    fill: currentColor;
+}
+
+@supports (height: 1cap) {
+    .sa-credit svg {
+        height: 1.305714cap;
+        vertical-align: -0.285714cap;
+    }
+}
+
 /* CSS-only mobile menu toggle */
 nav:has(#menu-toggle:checked) #mobile-menu {
     display: flex;
