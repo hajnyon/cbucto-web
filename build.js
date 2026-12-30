@@ -260,11 +260,10 @@ async function build() {
     // 7. Generate sitemap.xml
     console.log('  Generating sitemap...');
     const sitemapUrls = pages.map(page => {
-        const loc = `${site.url}/${page.output}`;
-        const lastmod = new Date().toISOString().split('T')[0];
-        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+        const loc = `${site.url}${page.data.canonicalPath}`;
+        return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
     });
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join('\n')}\n</urlset>\n`;
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join('\n')}\n</urlset>\n`;
     await fs.writeFile(path.join(BUILD, 'sitemap.xml'), sitemap);
 
     // 8. Write CNAME for GitHub Pages
